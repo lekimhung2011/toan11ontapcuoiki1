@@ -1,0 +1,6 @@
+{
+  "name": "Trợ lý ôn tập cuối kì 1 Toán 11",
+  "description": "Ứng dụng ôn tập cuối học kì I môn Toán 11 dành cho học sinh nhiều trình độ: lộ trình theo chương, lý thuyết, ví dụ từng bước, luyện tập theo dạng và mức độ, thi thử 90 phút và thống kê kết quả.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

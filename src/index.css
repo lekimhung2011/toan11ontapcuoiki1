@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #f4f6f9;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display math scrolls horizontally inside its own box without affecting inline math */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.375rem 0.125rem;
+  margin: 0.75rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Inline math stays natural in text flow (no overflow-x, no align-middle override) */
+.math-content .katex {
+  font-size: 1.03em;
+}
+
+.math-content p {
+  line-height: 1.7;
+}
+
+.math-content p + p {
+  margin-top: 0.65rem;
+}
+
+/* Subtle horizontal scrollbar styling for wide formula boxes and tables */
+.scroll-x-clean {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-x-clean::-webkit-scrollbar {
+  height: 5px;
+}
+
+.scroll-x-clean::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-x-clean::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pb-nav-space {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-nav-space {
+    padding-bottom: 3rem;
+  }
+}
