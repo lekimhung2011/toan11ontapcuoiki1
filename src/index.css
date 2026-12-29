@@ -98,3 +98,109 @@
     padding-bottom: 3rem;
   }
 }
+
+/* Printable A4 exam sheet rules (shared between on-screen preview and PDF print) */
+.print-sheet {
+  color: #000000;
+  background: #ffffff;
+  font-size: 10.5pt;
+  line-height: 1.48;
+}
+
+.print-sheet .math-content p {
+  font-size: 10.5pt;
+  line-height: 1.48;
+  color: #000000;
+}
+
+.print-sheet .math-content ul,
+.print-sheet .math-content ol {
+  font-size: 10.5pt;
+  line-height: 1.48;
+  color: #000000;
+}
+
+.print-sheet .math-content p + p {
+  margin-top: 0.35rem;
+}
+
+.print-sheet .math-content blockquote {
+  margin: 0.35rem 0;
+  padding: 0.35rem 0.6rem;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.print-sheet .math-content .katex {
+  font-size: 1em;
+}
+
+.print-sheet .katex-display {
+  margin: 0.4rem 0;
+  padding: 0.15rem 0;
+  overflow: visible;
+}
+
+.print-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+}
+
+.print-sheet th,
+.print-sheet td {
+  border: 1px solid #334155;
+  padding: 0.25rem 0.45rem;
+}
+
+.print-sheet .print-question {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-sheet .print-keep-with-next {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .print-sheet .scroll-x-clean,
+  .print-sheet .katex-display {
+    overflow: visible !important;
+  }
+
+  .print-sheet a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}
+

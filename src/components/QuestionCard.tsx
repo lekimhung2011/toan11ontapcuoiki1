@@ -503,31 +503,40 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       )}
 
-      {/* Summary bar for DT1/DT2 in revealed mode */}
+      {/* Summary bar & optional solution for DT1/DT2 in revealed mode */}
       {isRevealed && graded && (item.type === 'DT1' || item.type === 'DT2') && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm">
-          <div className="flex items-center gap-2 font-medium text-slate-800">
-            {graded.score === graded.maxPoints ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
-            ) : graded.score > 0 ? (
-              <AlertCircle className="h-4 w-4 text-amber-700 shrink-0" />
-            ) : (
-              <XCircle className="h-4 w-4 text-rose-700 shrink-0" />
+        <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-medium text-slate-800">
+              {graded.score === graded.maxPoints ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
+              ) : graded.score > 0 ? (
+                <AlertCircle className="h-4 w-4 text-amber-700 shrink-0" />
+              ) : (
+                <XCircle className="h-4 w-4 text-rose-700 shrink-0" />
+              )}
+              <span className="font-mono-num">
+                Điểm: {formatScoreVi(graded.score)} / {formatScoreVi(graded.maxPoints)}
+              </span>
+            </div>
+
+            {mode === 'practice' && (
+              <button
+                type="button"
+                onClick={handleResetPractice}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-medium text-blue-700 hover:bg-blue-50 whitespace-nowrap"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Làm lại câu này
+              </button>
             )}
-            <span className="font-mono-num">
-              Điểm: {formatScoreVi(graded.score)} / {formatScoreVi(graded.maxPoints)}
-            </span>
           </div>
 
-          {mode === 'practice' && (
-            <button
-              type="button"
-              onClick={handleResetPractice}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-medium text-blue-700 hover:bg-blue-50 whitespace-nowrap"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Làm lại câu này
-            </button>
+          {item.solution && (
+            <div className="mt-2.5 border-t border-slate-200 pt-2.5 text-sm text-slate-800">
+              <p className="mb-1 text-xs font-semibold text-slate-600">Hướng dẫn giải</p>
+              <MathContent content={item.solution} />
+            </div>
           )}
         </div>
       )}

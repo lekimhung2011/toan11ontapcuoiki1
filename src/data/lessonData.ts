@@ -4110,6 +4110,751 @@ export const lessonData = {
    "question_number": 24,
    "question": "Một hình vuông có diện tích 81 cm². Nối các trung điểm của bốn cạnh để được hình vuông mới và lặp lại vô hạn. Tính tổng diện tích các hình vuông, kể cả hình vuông ban đầu.",
    "solution": "Tỉ số diện tích liên tiếp là $1/2$; $S=\\dfrac{81}{1-1/2}=162$ cm²."
+  },
+  {
+   "id": "DE03-1",
+   "type": "DT1",
+   "contentId": 6,
+   "level": "B",
+   "question_number": 1,
+   "question": "Giá trị đại diện của nhóm $[25;35)$ là:",
+   "solution": "$\\frac{25+35}{2}=30$.",
+   "options": [
+    "25",
+    "30",
+    "35",
+    "10"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE03-2",
+   "type": "DT1",
+   "contentId": 9,
+   "level": "B",
+   "question_number": 2,
+   "question": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Đường thẳng $AD$ song song với mặt phẳng nào?",
+   "solution": "$AD\\parallel BC\\subset(SBC)$ và $AD\\not\\subset(SBC)$.",
+   "options": [
+    "$(SAD)$",
+    "$(SAB)$",
+    "$(SBC)$",
+    "$(ABCD)$"
+   ],
+   "answer": 2,
+   "figure": "chop"
+  },
+  {
+   "id": "DE03-3",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 3,
+   "question": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng song song với $(ADD'A')$ là:",
+   "solution": "Hai mặt đối diện của hình hộp song song.",
+   "options": [
+    "$(BCC'B')$",
+    "$(ABB'A')$",
+    "$(CDD'C')$",
+    "$(ABCD)$"
+   ],
+   "answer": 0,
+   "figure": "hop"
+  },
+  {
+   "id": "DE03-4",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 4,
+   "question": "Cho $(P)\\parallel(Q)$ và đường thẳng $a\\subset(P)$. Khẳng định đúng là:",
+   "solution": "$(P)$ và $(Q)$ không có điểm chung nên $a$ và $(Q)$ cũng vậy.",
+   "options": [
+    "$a$ cắt $(Q)$",
+    "$a\\parallel(Q)$",
+    "$a\\subset(Q)$",
+    "$a$ chéo mọi đường thẳng trong $(Q)$"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE03-5",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 5,
+   "question": "Điều kiện nào đủ để hai mặt phẳng phân biệt $(P)$ và $(Q)$ song song?",
+   "solution": "Định lí: hai đường thẳng phải cắt nhau.",
+   "options": [
+    "$(P)$ chứa hai đường thẳng song song, cùng song song với $(Q)$",
+    "$(P)$ chứa một đường thẳng song song với $(Q)$",
+    "$(P)$ chứa hai đường thẳng cắt nhau, cùng song song với $(Q)$",
+    "$(P)$ và $(Q)$ cùng song song với một đường thẳng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "DE03-6",
+   "type": "DT1",
+   "contentId": 11,
+   "level": "B",
+   "question_number": 6,
+   "question": "Phép chiếu song song nói chung KHÔNG bảo toàn:",
+   "solution": "Phép chiếu song song chỉ bảo toàn tỉ số trên các đoạn song song hoặc cùng đường.",
+   "options": [
+    "Tính thẳng hàng",
+    "Thứ tự ba điểm thẳng hàng",
+    "Tính song song (ảnh song song hoặc trùng)",
+    "Độ dài đoạn thẳng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "DE03-7",
+   "type": "DT1",
+   "contentId": 11,
+   "level": "B",
+   "question_number": 7,
+   "question": "Hình biểu diễn (không suy biến) của một hình vuông là:",
+   "solution": "Cạnh đối song song được giữ song song.",
+   "options": [
+    "Luôn là hình vuông",
+    "Một hình bình hành",
+    "Hình thang không phải hình bình hành",
+    "Một tam giác"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE03-8",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 8,
+   "question": "Hàm $f$ liên tục tại $x=-1$ và $\\lim_{x\\to-1}f(x)=4$. Khi đó $f(-1)$ bằng:",
+   "solution": "Liên tục nên $f(-1)=\\lim_{x\\to-1}f(x)=4$.",
+   "options": [
+    "4",
+    "$-1$",
+    "0",
+    "1"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "DE03-9",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 9,
+   "question": "Hàm số nào liên tục trên $\\mathbb{R}$?",
+   "solution": "Mẫu $x^2+4>0$ với mọi $x$.",
+   "options": [
+    "$y=\\tan x$",
+    "$y=\\frac{1}{x^2-1}$",
+    "$y=\\frac{x}{x^2+4}$",
+    "$y=\\sqrt{x}$"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "DE03-10",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 10,
+   "question": "Hàm số $y=\\frac{2x}{x^2-9}$ liên tục trên khoảng nào?",
+   "solution": "Hàm số gián đoạn tại $x=\\pm3$.",
+   "options": [
+    "$(-4;0)$",
+    "$(0;4)$",
+    "$(-\\infty;+\\infty)$",
+    "$(-3;3)$"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "DE03-11",
+   "type": "DT1",
+   "contentId": 8,
+   "level": "H",
+   "question_number": 11,
+   "question": "Cho hình chóp $S.ABCD$ đáy hình bình hành; $M,N$ là trung điểm $SA,SB$. Đường thẳng $MN$ song song với:",
+   "solution": "$MN\\parallel AB\\parallel CD$.",
+   "options": [
+    "$AD$",
+    "$CD$",
+    "$SC$",
+    "$BD$"
+   ],
+   "answer": 1,
+   "figure": "chop"
+  },
+  {
+   "id": "DE03-12",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "H",
+   "question_number": 12,
+   "question": "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(AB'D')$ song song với mặt phẳng nào?",
+   "solution": "$B'D'\\parallel BD$, $AB'\\parallel DC'$.",
+   "options": [
+    "$(BCC')$",
+    "$(BC'D)$",
+    "$(A'C'D')$",
+    "$(ABCD)$"
+   ],
+   "answer": 1,
+   "figure": "hop"
+  },
+  {
+   "id": "DE03-13",
+   "type": "DT2",
+   "contentId": null,
+   "level": null,
+   "question_number": 13,
+   "question": "Cho góc $\\alpha$ thỏa mãn $\\cos\\alpha=-\\frac45$, $\\frac{\\pi}{2}<\\alpha<\\pi$. Xét đúng/sai:",
+   "solution": "c) sai: $x=\\pi+k2\\pi$. d) $\\sin\\alpha=\\frac35$ nên $\\sin2\\alpha=2\\cdot\\frac35\\cdot(-\\frac45)$.",
+   "statements": [
+    "$60^\\circ=\\frac{\\pi}{3}$ rad.",
+    "Hàm số $y=\\sin x$ là hàm số lẻ.",
+    "$\\cos x=-1\\Leftrightarrow x=k2\\pi$, $k\\in\\mathbb{Z}$.",
+    "$\\sin 2\\alpha=-\\frac{24}{25}$."
+   ],
+   "answers": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "statementMeta": [
+    {
+     "contentId": 1,
+     "level": "B"
+    },
+    {
+     "contentId": 2,
+     "level": "B"
+    },
+    {
+     "contentId": 3,
+     "level": "B"
+    },
+    {
+     "contentId": 1,
+     "level": "H"
+    }
+   ]
+  },
+  {
+   "id": "DE03-14",
+   "type": "DT2",
+   "contentId": null,
+   "level": null,
+   "question_number": 14,
+   "question": "Cho tứ diện $ABCD$; $M,N,P$ lần lượt là trung điểm $AB,AC,AD$. Xét đúng/sai:",
+   "solution": "$BC$ và $AD$ chéo nhau. $MN\\parallel BC$, $NP\\parallel CD$.",
+   "statements": [
+    "$M\\in(ABC)$.",
+    "Hai đường thẳng $BC$ và $AD$ cắt nhau.",
+    "$MN\\parallel(BCD)$.",
+    "$(MNP)\\parallel(BCD)$."
+   ],
+   "answers": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "statementMeta": [
+    {
+     "contentId": 7,
+     "level": "B"
+    },
+    {
+     "contentId": 8,
+     "level": "B"
+    },
+    {
+     "contentId": 9,
+     "level": "B"
+    },
+    {
+     "contentId": 10,
+     "level": "H"
+    }
+   ],
+   "figure": "tudien"
+  },
+  {
+   "id": "DE03-15",
+   "type": "DT3",
+   "contentId": 8,
+   "level": "H",
+   "question_number": 15,
+   "question": "Cho hình chóp $S.ABCD$ đáy hình bình hành, $AB=18$ cm; $M,N$ là trung điểm $SC,SD$. Tính $MN$ (cm).",
+   "solution": "$MN=\\frac12CD=\\frac12AB=9$.",
+   "answer": 9,
+   "figure": "chop"
+  },
+  {
+   "id": "DE03-16",
+   "type": "DT3",
+   "contentId": 10,
+   "level": "H",
+   "question_number": 16,
+   "question": "Cho tứ diện $ABCD$. Mặt phẳng song song với $(BCD)$ cắt $AB,AC$ tại $M,N$. Biết $AM=5$, $MB=10$, $AC=12$. Tính $AN$.",
+   "solution": "$\\frac{AN}{AC}=\\frac{AM}{AB}=\\frac13$ nên $AN=4$.",
+   "answer": 4,
+   "figure": "tudien"
+  },
+  {
+   "id": "DE03-17",
+   "type": "DT3",
+   "contentId": 13,
+   "level": "H",
+   "question_number": 17,
+   "question": "Tính $\\lim_{x\\to3}(x^2+2x-3)$.",
+   "solution": "Thay $x=3$: $9+6-3=12$.",
+   "answer": 12
+  },
+  {
+   "id": "DE03-18",
+   "type": "DT3",
+   "contentId": 13,
+   "level": "V",
+   "question_number": 18,
+   "question": "Tính $\\lim_{x\\to2}\\frac{x^2+x-6}{x-2}$.",
+   "solution": "$x^2+x-6=(x-2)(x+3)$ nên giới hạn bằng $5$.",
+   "answer": 5
+  },
+  {
+   "id": "DE03-19",
+   "type": "TL",
+   "contentId": 9,
+   "level": "H",
+   "question_number": 19,
+   "question": "Cho hình chóp $S.ABCD$ đáy hình bình hành; $M,N$ là trung điểm $SA,SD$. Chứng minh $MN\\parallel(SBC)$.",
+   "solution": "$MN$ là đường trung bình tam giác $SAD$ nên $MN\\parallel AD\\parallel BC$ (0,25). $BC\\subset(SBC)$, $MN\\not\\subset(SBC)$ nên $MN\\parallel(SBC)$ (0,25).",
+   "figure": "chop"
+  },
+  {
+   "id": "DE03-20",
+   "type": "TL",
+   "contentId": 5,
+   "level": "V",
+   "question_number": 20,
+   "question": "Một người tập chạy: ngày đầu chạy 5 vòng nhỏ, mỗi ngày sau chạy gấp đôi ngày trước, trong 8 ngày. Tính tổng số vòng đã chạy.",
+   "solution": "Cấp số nhân $u_1=5$, $q=2$ (0,25). $S_8=5\\cdot\\frac{2^8-1}{2-1}=1275$ vòng (0,25)."
+  },
+  {
+   "id": "DE03-21",
+   "type": "TL",
+   "contentId": 8,
+   "level": "V",
+   "question_number": 21,
+   "question": "Cho tứ diện $ABCD$; $G,H$ là trọng tâm các tam giác $ACD,BCD$. Chứng minh $GH\\parallel AB$ và tính $GH$ khi $AB=15$ cm.",
+   "solution": "Gọi $I$ là trung điểm $CD$: $\\frac{IG}{IA}=\\frac{IH}{IB}=\\frac13$ nên $GH\\parallel AB$ (0,25); $GH=\\frac13AB=5$ cm (0,25).",
+   "figure": "tudien"
+  },
+  {
+   "id": "DE03-22",
+   "type": "TL",
+   "contentId": 11,
+   "level": "V",
+   "question_number": 22,
+   "question": "Tam giác $ABC$ có $M$ là trung điểm $BC$, trọng tâm $G$. Phép chiếu song song không suy biến biến $A,B,C$ thành $A',B',C'$. Biết $A'M'=12$ cm, $M'$ là ảnh của $M$. Xác định ảnh $G'$ của $G$ và tính $A'G'$.",
+   "solution": "$M'$ là trung điểm $B'C'$ và tỉ số $AG:AM=\\frac23$ được bảo toàn nên $G'$ là trọng tâm $A'B'C'$ (0,25). $A'G'=\\frac23\\cdot12=8$ cm (0,25)."
+  },
+  {
+   "id": "DE03-23",
+   "type": "TL",
+   "contentId": 12,
+   "level": "V",
+   "question_number": 23,
+   "question": "Tính $\\lim\\left(\\sqrt{n^2+6n+1}-n\\right)$.",
+   "solution": "$=\\lim\\frac{6n+1}{\\sqrt{n^2+6n+1}+n}$ (0,25) $=\\frac{6}{2}=3$ (0,25)."
+  },
+  {
+   "id": "DE03-24",
+   "type": "TL",
+   "contentId": 12,
+   "level": "V",
+   "question_number": 24,
+   "question": "Cho tam giác đều cạnh 8 cm. Nối trung điểm ba cạnh được tam giác mới, lặp lại vô hạn. Tính tổng chu vi tất cả các tam giác, kể cả tam giác đầu.",
+   "solution": "Chu vi lập thành cấp số nhân $u_1=24$, $q=\\frac12$ (0,25). $S=\\frac{24}{1-\\frac12}=48$ cm (0,25)."
+  },
+  {
+   "id": "DE04-1",
+   "type": "DT1",
+   "contentId": 6,
+   "level": "B",
+   "question_number": 1,
+   "question": "Giá trị đại diện của nhóm $[40;50)$ là:",
+   "solution": "$\\frac{40+50}{2}=45$.",
+   "options": [
+    "45",
+    "40",
+    "50",
+    "10"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "DE04-2",
+   "type": "DT1",
+   "contentId": 9,
+   "level": "B",
+   "question_number": 2,
+   "question": "Đường thẳng $a$ không nằm trong $(P)$ và song song với đường thẳng $b$ nằm trong $(P)$. Khi đó:",
+   "solution": "Dấu hiệu đường thẳng song song mặt phẳng.",
+   "options": [
+    "$a$ cắt $(P)$",
+    "$a\\subset(P)$",
+    "$a\\parallel(P)$",
+    "$a$ vuông góc với $(P)$"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "DE04-3",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 3,
+   "question": "Qua một điểm nằm ngoài mặt phẳng $(P)$ có bao nhiêu mặt phẳng song song với $(P)$?",
+   "solution": "Có duy nhất một mặt phẳng.",
+   "options": [
+    "0",
+    "2",
+    "Vô số",
+    "1"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "DE04-4",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 4,
+   "question": "Cho $(P)\\parallel(Q)$; mặt phẳng $(R)$ cắt $(P)$ theo $a$ và cắt $(Q)$ theo $b$. Khi đó:",
+   "solution": "Hai giao tuyến song song.",
+   "options": [
+    "$a$ cắt $b$",
+    "$a\\parallel b$",
+    "$a$ chéo $b$",
+    "$a$ trùng $b$"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE04-5",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "B",
+   "question_number": 5,
+   "question": "Các mặt của hình hộp đều là:",
+   "solution": "Theo định nghĩa hình hộp.",
+   "options": [
+    "Hình chữ nhật",
+    "Hình thoi",
+    "Tam giác",
+    "Hình bình hành"
+   ],
+   "answer": 3,
+   "figure": "hop"
+  },
+  {
+   "id": "DE04-6",
+   "type": "DT1",
+   "contentId": 11,
+   "level": "B",
+   "question_number": 6,
+   "question": "Qua phép chiếu song song (phương chiếu không song song với chúng), ảnh của hai đường thẳng song song:",
+   "solution": "Tính chất của phép chiếu song song.",
+   "options": [
+    "Luôn cắt nhau",
+    "Song song hoặc trùng nhau",
+    "Chéo nhau",
+    "Vuông góc"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE04-7",
+   "type": "DT1",
+   "contentId": 11,
+   "level": "B",
+   "question_number": 7,
+   "question": "Qua phép chiếu song song không suy biến, trọng tâm của một tam giác biến thành:",
+   "solution": "Trung điểm và tỉ số trên trung tuyến được bảo toàn.",
+   "options": [
+    "Trọng tâm tam giác ảnh",
+    "Trực tâm tam giác ảnh",
+    "Tâm đường tròn ngoại tiếp tam giác ảnh",
+    "Một đỉnh của tam giác ảnh"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "DE04-8",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 8,
+   "question": "Cho $\\lim_{x\\to5}f(x)=7$ và $f(5)=7$. Kết luận đúng là:",
+   "solution": "$\\lim_{x\\to5}f(x)=f(5)$.",
+   "options": [
+    "$f$ gián đoạn tại $5$",
+    "$f$ liên tục tại $5$",
+    "$f$ liên tục tại $7$",
+    "$f$ không xác định tại $5$"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "DE04-9",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 9,
+   "question": "Cho $f,g$ liên tục trên $\\mathbb{R}$. Khẳng định nào SAI?",
+   "solution": "Thương gián đoạn tại điểm $g(x)=0$.",
+   "options": [
+    "$f+g$ liên tục trên $\\mathbb{R}$",
+    "$f-g$ liên tục trên $\\mathbb{R}$",
+    "$f\\cdot g$ liên tục trên $\\mathbb{R}$",
+    "$\\frac{f}{g}$ luôn liên tục trên $\\mathbb{R}$"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "DE04-10",
+   "type": "DT1",
+   "contentId": 14,
+   "level": "B",
+   "question_number": 10,
+   "question": "Hàm số nào gián đoạn tại $x=1$?",
+   "solution": "Không xác định tại $x=1$.",
+   "options": [
+    "$y=x^2-1$",
+    "$y=\\sin x$",
+    "$y=\\frac{1}{x-1}$",
+    "$y=x+1$"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "DE04-11",
+   "type": "DT1",
+   "contentId": 8,
+   "level": "H",
+   "question_number": 11,
+   "question": "Cho hình chóp $S.ABCD$ đáy là hình thang, $AB\\parallel CD$. Giao tuyến của $(SAB)$ và $(SCD)$ đi qua $S$ và song song với:",
+   "solution": "Định lí về giao tuyến.",
+   "options": [
+    "$AD$",
+    "$BC$",
+    "$AC$",
+    "$AB$"
+   ],
+   "answer": 3,
+   "figure": "chop"
+  },
+  {
+   "id": "DE04-12",
+   "type": "DT1",
+   "contentId": 10,
+   "level": "H",
+   "question_number": 12,
+   "question": "Cho lăng trụ $ABC.A'B'C'$; $M,N,P$ là trung điểm $AA',BB',CC'$. Mặt phẳng $(MNP)$ song song với:",
+   "solution": "$MN\\parallel A'B'$, $NP\\parallel B'C'$.",
+   "options": [
+    "$(ABB')$",
+    "$(BCC')$",
+    "$(A'B'C')$",
+    "$(ACC')$"
+   ],
+   "answer": 2,
+   "figure": "langtru"
+  },
+  {
+   "id": "DE04-13",
+   "type": "DT2",
+   "contentId": null,
+   "level": null,
+   "question_number": 13,
+   "question": "Cho góc $\\alpha$ thỏa mãn $\\sin\\alpha=\\frac35$, $\\frac{\\pi}{2}<\\alpha<\\pi$. Xét đúng/sai:",
+   "solution": "b) chu kì là $2\\pi$. d) $\\cos2\\alpha=1-2\\sin^2\\alpha=\\frac{7}{25}$.",
+   "statements": [
+    "$270^\\circ=\\frac{3\\pi}{2}$ rad.",
+    "Hàm số $y=\\cos x$ tuần hoàn với chu kì cơ bản $\\pi$.",
+    "$\\sin x=0\\Leftrightarrow x=k\\pi$, $k\\in\\mathbb{Z}$.",
+    "$\\cos2\\alpha=-\\frac{7}{25}$."
+   ],
+   "answers": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "statementMeta": [
+    {
+     "contentId": 1,
+     "level": "B"
+    },
+    {
+     "contentId": 2,
+     "level": "B"
+    },
+    {
+     "contentId": 3,
+     "level": "B"
+    },
+    {
+     "contentId": 1,
+     "level": "H"
+    }
+   ]
+  },
+  {
+   "id": "DE04-14",
+   "type": "DT2",
+   "contentId": null,
+   "level": null,
+   "question_number": 14,
+   "question": "Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$; $M,N$ là trung điểm $SC,SD$. Xét đúng/sai:",
+   "solution": "$OM\\parallel SA$, $MN\\parallel CD\\parallel AB$ nên $(OMN)\\parallel(SAB)$, không song song $(SBC)$.",
+   "statements": [
+    "$O\\in(SBD)$.",
+    "$AD\\parallel BC$.",
+    "$OM\\parallel(SAB)$.",
+    "$(OMN)\\parallel(SBC)$."
+   ],
+   "answers": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "statementMeta": [
+    {
+     "contentId": 7,
+     "level": "B"
+    },
+    {
+     "contentId": 8,
+     "level": "B"
+    },
+    {
+     "contentId": 9,
+     "level": "B"
+    },
+    {
+     "contentId": 10,
+     "level": "H"
+    }
+   ],
+   "figure": "chop"
+  },
+  {
+   "id": "DE04-15",
+   "type": "DT3",
+   "contentId": 8,
+   "level": "H",
+   "question_number": 15,
+   "question": "Cho tứ diện $ABCD$; $M,N$ là trọng tâm các tam giác $ABC,ABD$; $CD=21$ cm. Tính $MN$ (cm).",
+   "solution": "$MN=\\frac13CD=7$.",
+   "answer": 7,
+   "figure": "tudien"
+  },
+  {
+   "id": "DE04-16",
+   "type": "DT3",
+   "contentId": 10,
+   "level": "H",
+   "question_number": 16,
+   "question": "Ba mặt phẳng song song cắt hai cát tuyến tại $A,B,C$ và $A',B',C'$. Biết $AB=4$, $BC=10$, $B'C'=15$. Tính $A'B'$.",
+   "solution": "$\\frac{A'B'}{15}=\\frac{4}{10}$ nên $A'B'=6$.",
+   "answer": 6
+  },
+  {
+   "id": "DE04-17",
+   "type": "DT3",
+   "contentId": 13,
+   "level": "H",
+   "question_number": 17,
+   "question": "Tính $\\lim_{x\\to+\\infty}\\frac{8x+3}{2x-1}$.",
+   "solution": "Chia tử và mẫu cho $x$: $\\frac82=4$.",
+   "answer": 4
+  },
+  {
+   "id": "DE04-18",
+   "type": "DT3",
+   "contentId": 13,
+   "level": "V",
+   "question_number": 18,
+   "question": "Tính $\\lim_{x\\to3}\\frac{\\sqrt{x+1}-2}{x-3}$.",
+   "solution": "Nhân liên hợp: $\\frac{1}{\\sqrt{x+1}+2}\\to\\frac14$.",
+   "answer": 0.25
+  },
+  {
+   "id": "DE04-19",
+   "type": "TL",
+   "contentId": 9,
+   "level": "H",
+   "question_number": 19,
+   "question": "Cho tứ diện $ABCD$; $M\\in AB$, $N\\in AC$ với $AM=\\frac13AB$, $AN=\\frac13AC$. Chứng minh $MN\\parallel(BCD)$.",
+   "solution": "$\\frac{AM}{AB}=\\frac{AN}{AC}$ nên $MN\\parallel BC$ (0,25). $BC\\subset(BCD)$, $MN\\not\\subset(BCD)$ nên $MN\\parallel(BCD)$ (0,25).",
+   "figure": "tudien"
+  },
+  {
+   "id": "DE04-20",
+   "type": "TL",
+   "contentId": 5,
+   "level": "V",
+   "question_number": 20,
+   "question": "Một rạp hát có 20 hàng ghế, hàng đầu 16 ghế, mỗi hàng sau nhiều hơn hàng trước 3 ghế. Tính tổng số ghế.",
+   "solution": "Cấp số cộng $u_1=16$, $d=3$ (0,25). $S_{20}=\\frac{20(2\\cdot16+19\\cdot3)}{2}=890$ ghế (0,25)."
+  },
+  {
+   "id": "DE04-21",
+   "type": "TL",
+   "contentId": 8,
+   "level": "V",
+   "question_number": 21,
+   "question": "Cho hình chóp $S.ABCD$ đáy hình bình hành với $AB=10$ cm, $AD=6$ cm; $M,N,P,Q$ là trung điểm $SA,SB,SC,SD$. Chứng minh $MNPQ$ là hình bình hành và tính chu vi của nó.",
+   "solution": "$MN\\parallel AB$, $MN=5$; $QP\\parallel CD$, $QP=5$, nên $MNPQ$ là hình bình hành (0,25). $NP=\\frac12BC=3$; chu vi $16$ cm (0,25).",
+   "figure": "chop"
+  },
+  {
+   "id": "DE04-22",
+   "type": "TL",
+   "contentId": 11,
+   "level": "V",
+   "question_number": 22,
+   "question": "Cho hình hộp $ABCD.A'B'C'D'$. Chiếu song song theo phương $AA'$ lên $(ABCD)$. Xác định ảnh của tam giác $A'BC'$ và ảnh trọng tâm của nó.",
+   "solution": "Ảnh của $A',B,C'$ là $A,B,C$ nên ảnh là tam giác $ABC$ (0,25). Ảnh của trọng tâm là trọng tâm tam giác $ABC$ (0,25).",
+   "figure": "hop"
+  },
+  {
+   "id": "DE04-23",
+   "type": "TL",
+   "contentId": 12,
+   "level": "V",
+   "question_number": 23,
+   "question": "Tính $\\lim\\frac{3\\cdot5^n+2^n}{5^n-4}$.",
+   "solution": "Chia cho $5^n$: $\\lim\\frac{3+(2/5)^n}{1-4/5^n}$ (0,25) $=3$ (0,25)."
+  },
+  {
+   "id": "DE04-24",
+   "type": "TL",
+   "contentId": 12,
+   "level": "V",
+   "question_number": 24,
+   "question": "Thả quả bóng từ độ cao 5 m, mỗi lần chạm đất bóng nảy lên bằng $\\frac45$ độ cao ngay trước. Tính tổng quãng đường theo mô hình vô hạn.",
+   "solution": "Các độ cao nảy: $u_1=4$, $q=\\frac45$, tổng $\\frac{4}{1-4/5}=20$ m (0,25). Quãng đường $5+2\\cdot20=45$ m (0,25)."
   }
  ],
  "exams": [
@@ -4172,6 +4917,66 @@ export const lessonData = {
     "DE02-23",
     "DE02-24"
    ]
+  },
+  {
+   "id": "DE03",
+   "title": "Đề minh họa số 03",
+   "items": [
+    "DE03-1",
+    "DE03-2",
+    "DE03-3",
+    "DE03-4",
+    "DE03-5",
+    "DE03-6",
+    "DE03-7",
+    "DE03-8",
+    "DE03-9",
+    "DE03-10",
+    "DE03-11",
+    "DE03-12",
+    "DE03-13",
+    "DE03-14",
+    "DE03-15",
+    "DE03-16",
+    "DE03-17",
+    "DE03-18",
+    "DE03-19",
+    "DE03-20",
+    "DE03-21",
+    "DE03-22",
+    "DE03-23",
+    "DE03-24"
+   ]
+  },
+  {
+   "id": "DE04",
+   "title": "Đề minh họa số 04",
+   "items": [
+    "DE04-1",
+    "DE04-2",
+    "DE04-3",
+    "DE04-4",
+    "DE04-5",
+    "DE04-6",
+    "DE04-7",
+    "DE04-8",
+    "DE04-9",
+    "DE04-10",
+    "DE04-11",
+    "DE04-12",
+    "DE04-13",
+    "DE04-14",
+    "DE04-15",
+    "DE04-16",
+    "DE04-17",
+    "DE04-18",
+    "DE04-19",
+    "DE04-20",
+    "DE04-21",
+    "DE04-22",
+    "DE04-23",
+    "DE04-24"
+   ]
   }
  ],
  "blueprint": [
@@ -4192,7 +4997,9 @@ export const lessonData = {
     "6.10",
     "6.11",
     "DE01-1",
-    "DE02-1"
+    "DE02-1",
+    "DE03-1",
+    "DE04-1"
    ]
   },
   {
@@ -4206,7 +5013,9 @@ export const lessonData = {
     "9.10",
     "9.11",
     "DE01-2",
-    "DE02-2"
+    "DE02-2",
+    "DE03-2",
+    "DE04-2"
    ]
   },
   {
@@ -4225,7 +5034,9 @@ export const lessonData = {
     "10.16",
     "10.17",
     "DE01-3",
-    "DE02-3"
+    "DE02-3",
+    "DE03-3",
+    "DE04-3"
    ]
   },
   {
@@ -4244,7 +5055,9 @@ export const lessonData = {
     "10.16",
     "10.17",
     "DE01-4",
-    "DE02-4"
+    "DE02-4",
+    "DE03-4",
+    "DE04-4"
    ]
   },
   {
@@ -4263,7 +5076,9 @@ export const lessonData = {
     "10.16",
     "10.17",
     "DE01-5",
-    "DE02-5"
+    "DE02-5",
+    "DE03-5",
+    "DE04-5"
    ]
   },
   {
@@ -4280,7 +5095,9 @@ export const lessonData = {
     "11.10",
     "11.11",
     "DE01-6",
-    "DE02-6"
+    "DE02-6",
+    "DE03-6",
+    "DE04-6"
    ]
   },
   {
@@ -4297,7 +5114,9 @@ export const lessonData = {
     "11.10",
     "11.11",
     "DE01-7",
-    "DE02-7"
+    "DE02-7",
+    "DE03-7",
+    "DE04-7"
    ]
   },
   {
@@ -4325,7 +5144,9 @@ export const lessonData = {
     "14.17",
     "14.18",
     "DE01-8",
-    "DE02-8"
+    "DE02-8",
+    "DE03-8",
+    "DE04-8"
    ]
   },
   {
@@ -4353,7 +5174,9 @@ export const lessonData = {
     "14.17",
     "14.18",
     "DE01-9",
-    "DE02-9"
+    "DE02-9",
+    "DE03-9",
+    "DE04-9"
    ]
   },
   {
@@ -4381,7 +5204,9 @@ export const lessonData = {
     "14.17",
     "14.18",
     "DE01-10",
-    "DE02-10"
+    "DE02-10",
+    "DE03-10",
+    "DE04-10"
    ]
   },
   {
@@ -4397,7 +5222,9 @@ export const lessonData = {
     "8.14",
     "8.15",
     "DE01-11",
-    "DE02-11"
+    "DE02-11",
+    "DE03-11",
+    "DE04-11"
    ]
   },
   {
@@ -4411,7 +5238,9 @@ export const lessonData = {
     "10.7",
     "10.18",
     "DE01-12",
-    "DE02-12"
+    "DE02-12",
+    "DE03-12",
+    "DE04-12"
    ]
   },
   {
@@ -4422,7 +5251,9 @@ export const lessonData = {
    "points": 1,
    "pool": [
     "DE01-13",
-    "DE02-13"
+    "DE02-13",
+    "DE03-13",
+    "DE04-13"
    ]
   },
   {
@@ -4433,7 +5264,9 @@ export const lessonData = {
    "points": 1,
    "pool": [
     "DE01-14",
-    "DE02-14"
+    "DE02-14",
+    "DE03-14",
+    "DE04-14"
    ]
   },
   {
@@ -4452,7 +5285,9 @@ export const lessonData = {
     "8.18",
     "8.19",
     "DE01-15",
-    "DE02-15"
+    "DE02-15",
+    "DE03-15",
+    "DE04-15"
    ]
   },
   {
@@ -4472,7 +5307,9 @@ export const lessonData = {
     "10.26",
     "10.27",
     "DE01-16",
-    "DE02-16"
+    "DE02-16",
+    "DE03-16",
+    "DE04-16"
    ]
   },
   {
@@ -4489,7 +5326,9 @@ export const lessonData = {
     "13.15",
     "13.16",
     "DE01-17",
-    "DE02-17"
+    "DE02-17",
+    "DE03-17",
+    "DE04-17"
    ]
   },
   {
@@ -4515,7 +5354,9 @@ export const lessonData = {
     "13.23",
     "13.24",
     "DE01-18",
-    "DE02-18"
+    "DE02-18",
+    "DE03-18",
+    "DE04-18"
    ]
   },
   {
@@ -4533,7 +5374,9 @@ export const lessonData = {
     "9.16",
     "9.17",
     "DE01-19",
-    "DE02-19"
+    "DE02-19",
+    "DE03-19",
+    "DE04-19"
    ]
   },
   {
@@ -4562,7 +5405,9 @@ export const lessonData = {
     "5.17",
     "5.18",
     "DE01-20",
-    "DE02-20"
+    "DE02-20",
+    "DE03-20",
+    "DE04-20"
    ]
   },
   {
@@ -4578,7 +5423,9 @@ export const lessonData = {
     "8.22",
     "8.23",
     "DE01-21",
-    "DE02-21"
+    "DE02-21",
+    "DE03-21",
+    "DE04-21"
    ]
   },
   {
@@ -4596,7 +5443,9 @@ export const lessonData = {
     "11.14",
     "11.16",
     "DE01-22",
-    "DE02-22"
+    "DE02-22",
+    "DE03-22",
+    "DE04-22"
    ]
   },
   {
@@ -4616,7 +5465,9 @@ export const lessonData = {
     "12.17",
     "12.18",
     "DE01-23",
-    "DE02-23"
+    "DE02-23",
+    "DE03-23",
+    "DE04-23"
    ]
   },
   {
@@ -4632,7 +5483,9 @@ export const lessonData = {
     "12.21",
     "12.22",
     "DE01-24",
-    "DE02-24"
+    "DE02-24",
+    "DE03-24",
+    "DE04-24"
    ]
   }
  ]

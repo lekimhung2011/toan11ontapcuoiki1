@@ -182,7 +182,7 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#f4f6f9] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#f4f6f9] text-slate-900 flex flex-col print:hidden">
       {/* Clean Top Bar (3 zones: wordmark, 5 desktop links, 1 primary action) */}
       <header className="border-b border-slate-200 bg-white md:sticky md:top-0 md:z-30">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">

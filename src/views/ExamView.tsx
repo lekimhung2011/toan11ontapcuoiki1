@@ -6,6 +6,7 @@ import {
   Clock,
   FileText,
   Grid2x2,
+  Printer,
   Shuffle,
   X,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import type {
 } from '../types/lesson';
 import { QuestionCard } from '../components/QuestionCard';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { PrintableExam } from '../components/PrintableExam';
 
 interface ExamViewProps {
   activeExam: ActiveExamSession | null;
@@ -51,7 +53,40 @@ export const ExamView: React.FC<ExamViewProps> = ({
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<'ALL' | 'TL' | 'WRONG'>('ALL');
+  const [printTarget, setPrintTarget] = useState<{
+    title: string;
+    itemIds: string[];
+    allowAnswers: boolean;
+  } | null>(null);
   const autoSubmittedRef = useRef<string | null>(null);
+
+  const openPrintStandard = (examId: string) => {
+    const def = data.exams.find((e) => e.id === examId);
+    if (!def) return;
+    const validIds = def.items.filter((id) => itemById.has(id));
+    if (validIds.length === 0) return;
+    setPrintTarget({ title: def.title, itemIds: validIds, allowAnswers: true });
+  };
+
+  const openPrintMixed = () => {
+    const mixedIds = generateMixedExamItemIds();
+    if (mixedIds.length === 0) return;
+    setPrintTarget({
+      title: 'Đề trộn ngẫu nhiên theo ma trận',
+      itemIds: mixedIds,
+      allowAnswers: true,
+    });
+  };
+
+  const printModal = printTarget ? (
+    <PrintableExam
+      open={Boolean(printTarget)}
+      title={printTarget.title}
+      itemIds={printTarget.itemIds}
+      allowIncludeAnswers={printTarget.allowAnswers}
+      onClose={() => setPrintTarget(null)}
+    />
+  ) : null;
 
   // Tick timer every second when an exam is running
   useEffect(() => {
@@ -257,6 +292,20 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <div className="flex-1" />
             <button
               type="button"
+              onClick={() =>
+                setPrintTarget({
+                  title: reviewAttempt.title,
+                  itemIds: reviewAttempt.itemIds,
+                  allowAnswers: true,
+                })
+              }
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap"
+            >
+              <Printer className="h-4 w-4 text-slate-600 shrink-0" />
+              In đề PDF
+            </button>
+            <button
+              type="button"
               onClick={() => onSetReviewAttempt(null)}
               className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap"
             >
@@ -299,6 +348,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
             ))
           )}
         </div>
+        {printModal}
       </div>
     );
   }
@@ -334,7 +384,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <span
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-bold font-mono-num ${
                   isLowTime
@@ -345,6 +395,23 @@ export const ExamView: React.FC<ExamViewProps> = ({
                 <Clock className="h-4 w-4 shrink-0" />
                 {formatTimeClock(remainingSeconds)}
               </span>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setPrintTarget({
+                    title: activeExam.title,
+                    itemIds: activeExam.itemIds,
+                    allowAnswers: false,
+                  })
+                }
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+                title="In đề ra giấy (ẩn đáp án khi đang thi)"
+                aria-label="In đề PDF"
+              >
+                <Printer className="h-4 w-4 shrink-0" />
+                <span className="hidden sm:inline">In đề PDF</span>
+              </button>
 
               <button
                 type="button"
@@ -533,6 +600,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           }}
           onCancel={() => setConfirmCancelOpen(false)}
         />
+        {printModal}
       </div>
     );
   }
@@ -575,7 +643,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           Chưa có dữ liệu đề thi thử trong <code className="font-mono-num">src/data/lessonData.ts</code>.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.exams.map((exam) => (
             <div
               key={exam.id}
@@ -590,13 +658,23 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   {exam.items.length} câu hỏi · {data.durationMinutes} phút · Thang 10 điểm
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => startStandardExam(exam.id)}
-                className="mt-5 min-h-[46px] w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
-              >
-                Bắt đầu làm đề
-              </button>
+              <div className="mt-5 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => startStandardExam(exam.id)}
+                  className="min-h-[46px] w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
+                >
+                  Bắt đầu làm đề
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openPrintStandard(exam.id)}
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 whitespace-nowrap"
+                >
+                  <Printer className="h-4 w-4 shrink-0" />
+                  In đề PDF
+                </button>
+              </div>
             </div>
           ))}
 
@@ -611,17 +689,28 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   Mỗi vị trí lấy ngẫu nhiên 1 câu trong ngân hàng ma trận, không trùng lặp trong cùng một đề.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={startMixedExam}
-                className="mt-5 min-h-[46px] w-full rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
-              >
-                Tạo đề trộn &amp; thi ngay
-              </button>
+              <div className="mt-5 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={startMixedExam}
+                  className="min-h-[46px] w-full rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
+                >
+                  Tạo đề trộn &amp; thi ngay
+                </button>
+                <button
+                  type="button"
+                  onClick={openPrintMixed}
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-blue-300 bg-white px-4 py-2 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50 whitespace-nowrap"
+                >
+                  <Printer className="h-4 w-4 shrink-0" />
+                  Tạo &amp; in đề PDF
+                </button>
+              </div>
             </div>
           )}
         </div>
       )}
+      {printModal}
     </div>
   );
 };

@@ -1,0 +1,40 @@
+Hãy tạo web app "Trợ lý ôn tập cuối kì 1 Toán 11" bằng React + TypeScript cho học sinh nhiều trình độ. Giao diện CHỈ tiếng Việt, ưu tiên điện thoại.
+
+DỮ LIỆU (rất quan trọng)
+- Toàn bộ nội dung nằm trong src/data/lessonData.ts. Tôi sẽ TỰ DÁN nội dung file này sau. Bạn chỉ tạo file với khung rỗng đúng kiểu; sau khi tôi dán, không viết lại, không rút gọn, không sửa.
+- Không tự sinh câu hỏi, đáp án, lời giải. Không gọi AI API, không cần API key.
+- Khung rỗng: export const lessonData = { title:'', school:'', durationMinutes:90, chapters:[], contents:[], examples:[], items:[], exams:[], blueprint:[] }; khai báo kiểu lỏng (any[] cho mảng) để dán dữ liệu vào không lỗi. App không được lỗi khi mảng rỗng.
+
+CẤU TRÚC DỮ LIỆU
+- chapters: {id,title}
+- contents: {id,chapter,title,focus,theory,methods[]}; theory và methods là Markdown có bảng và công thức LaTeX.
+- examples: {contentId,question,steps[]}
+- items: {id,type:'DT1'|'DT2'|'DT3'|'TL',contentId,level:'B'|'H'|'V',supplementary?,question,figure?}
+  DT1: options[4], answer (chỉ số 0–3)
+  DT2: statements[4], answers[4] (boolean); có thể có statementMeta[4]={contentId,level}
+  DT3: answer (số), solution
+  TL: solution
+  figure: 'chop'|'tudien'|'langtru'|'hop'
+- exams: {id,title,items:[id]} (24 câu)
+- blueprint: {number,type,contentId,level,points,pool:[id]}; câu 13, 14 có contentId và level = null.
+
+5 TAB (thanh điều hướng dưới)
+1. Lộ trình: 14 nội dung nhóm theo chương, hiện focus, tiến độ (số câu đã làm, tỉ lệ đúng), nút "Ôn ngay". Gợi ý 3 nội dung yếu nhất.
+2. Ôn tập: chọn nội dung → Kiến thức cần nhớ → Phương pháp → Ví dụ (mở từng bước) → Luyện tập. Lọc theo dạng và mức độ Biết/Hiểu/Vận dụng; câu supplementary gắn nhãn "Bổ trợ". Làm từng câu, có nút câu trước/sau.
+3. Thi thử: chọn một đề trong mảng exams (tự hiện đủ danh sách, không cố định số đề) hoặc "Đề trộn" (mỗi vị trí trong blueprint lấy ngẫu nhiên 1 id trong pool, không trùng câu trong cùng đề). Đồng hồ durationMinutes phút, bảng 24 câu, nộp bài có hộp xác nhận trong trang (không dùng confirm()).
+4. Công thức: hiển thị theory theo chương, dạng gập/mở, có ô tìm kiếm.
+5. Kết quả: điểm các lần thi, phân tích theo nội dung và mức độ, danh sách câu sai để làm lại.
+
+CHẤM ĐIỂM (thang 10)
+- DT1: 0,25 điểm/câu.
+- DT2: 0,25 điểm mỗi ý đúng (dùng statementMeta nếu có để thống kê theo nội dung).
+- DT3: 0,5 điểm/câu; ô nhập chấp nhận dấu phẩy hoặc chấm và phân số a/b; so sánh sai số 0,001. Đáp án thập phân đã làm tròn (0,17) thì nhập 0,17 là đúng.
+- TL: 0,5 điểm/câu; học sinh làm ra giấy, sau khi nộp xem solution và tự chấm 0 / 0,25 / 0,5.
+- Lúc luyện tập: chấm ngay và hiện đáp án, solution. Lúc thi: chỉ hiện sau khi nộp.
+
+HIỂN THỊ
+- Dùng react-markdown + remark-gfm + remark-math + rehype-katex, nhớ import CSS của KaTeX. Mọi chuỗi (câu hỏi, phương án, ý, lời giải) đều render qua thành phần này.
+- Công thức ngắn trong dòng: không bọc overflow-x hay align-middle. Tự đổi \lim_{...} thành \lim\limits_{...}. Bảng rộng và công thức khối được cuộn ngang trong khung riêng.
+- Hình: viết một component SVG cho 4 loại figure (S.ABCD, ABCD, ABC.A'B'C', ABCD.A'B'C'D'), cạnh khuất nét đứt, ghi chú "Hình minh họa chung". Hình đặt trong nút "Xem hình".
+- Lưu tiến độ bằng localStorage (bọc try/catch), có nút xóa tiến độ.
+- Phong cách sáng, sạch, chữ dễ đọc, nút bấm lớn.
